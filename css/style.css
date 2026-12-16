@@ -311,3 +311,33 @@ nav a:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* Association photography backgrounds */
+
+.hero-home {
+    background-image:
+        linear-gradient(rgba(10, 20, 30, 0.55),
+                        rgba(10, 20, 30, 0.55)),
+        url("../assets/IMG_9779.jpeg");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-about {
+    background-image:
+        linear-gradient(rgba(10, 20, 30, 0.55),
+                        rgba(10, 20, 30, 0.55)),
+        url("../assets/images-2.jpeg");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-events {
+    background-image:
+        linear-gradient(rgba(10, 20, 30, 0.55),
+                        rgba(10, 20, 30, 0.55)),
+        url("../assets/images.jpeg");
+    background-size: cover;
+    background-position: center;
+}
+
