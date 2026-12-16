@@ -339,22 +339,34 @@ nav a:hover {
     background-position: center;
 }
 
+
 /* Join Our Community background */
 .join-community-section {
-    background:
-        linear-gradient(rgba(15, 30, 45, 0.65), rgba(15, 30, 45, 0.65)),
-        url("../assets/join-community.png") center center / cover no-repeat;
-    padding: 90px 20px;
+    background-color: var(--navy);
+    background-image:
+        linear-gradient(
+            rgba(15, 30, 45, 0.55),
+            rgba(15, 30, 45, 0.55)
+        ),
+        url("../assets/join-community.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    min-height: 380px;
+    padding: 100px 20px;
+
     color: white;
     text-align: center;
 }
 
 .join-community-section h2,
-.join-community-section p {
+.join-community-section p,
+.join-community-section .eyebrow {
     color: white;
 }
 
 .join-community-section .container {
     max-width: 850px;
 }
-
