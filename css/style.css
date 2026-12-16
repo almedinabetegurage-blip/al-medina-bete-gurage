@@ -339,17 +339,28 @@ nav a:hover {
     background-position: center;
 }
 
+/* Join Our Community image */
 .join-community-image {
-    max-width: 1000px;
-    margin: 30px auto;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  width: 100%;
+  max-width: 850px;
+  height: 380px;
+  margin: 30px auto;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f8f6f0;
 }
 
 .join-community-image img {
-    width: 100%;
-    height: auto;
-    display: block;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 768px) {
+  .join-community-image {
+    height: 250px;
+  }
 }
 
