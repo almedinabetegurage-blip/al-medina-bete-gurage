@@ -364,3 +364,22 @@ nav a:hover {
   }
 }
 
+/* Join Our Community background */
+.join-community-section {
+    background:
+        linear-gradient(rgba(15, 30, 45, 0.65), rgba(15, 30, 45, 0.65)),
+        url("../assets/join-community.png") center center / cover no-repeat;
+    padding: 90px 20px;
+    color: white;
+    text-align: center;
+}
+
+.join-community-section h2,
+.join-community-section p {
+    color: white;
+}
+
+.join-community-section .container {
+    max-width: 850px;
+}
+
