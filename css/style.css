@@ -109,20 +109,18 @@ nav a:hover {
 
 /* HERO SECTION */
 
+
 .hero {
   min-height: 530px;
   display: flex;
   align-items: center;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(15, 35, 56, 0.94),
-      rgba(15, 35, 56, 0.65)
-    ),
-    url("https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=1800")
-    center/cover no-repeat;
+  background-color: var(--navy);
   color: var(--white);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
+
 
 .hero-content {
   padding-top: 80px;
