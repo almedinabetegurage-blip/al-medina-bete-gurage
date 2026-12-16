@@ -339,3 +339,17 @@ nav a:hover {
     background-position: center;
 }
 
+.join-community-image {
+    max-width: 1000px;
+    margin: 30px auto;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.join-community-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
