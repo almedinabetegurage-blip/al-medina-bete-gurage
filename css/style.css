@@ -342,33 +342,41 @@ nav a:hover {
 }
 
 
-/* Join Our Community background */
-.join-community-section {
-    background-color: var(--navy);
-    background-image:
-        linear-gradient(
-            rgba(15, 30, 45, 0.55),
-            rgba(15, 30, 45, 0.55)
-        ),
-        url("/al-medina-bete-gurage/assets/join-community.png");
 
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+/* Join Our Community */
+.join-community-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
 
     min-height: 380px;
     padding: 100px 20px;
 
+    background-color: var(--navy);
     color: white;
     text-align: center;
+}
+
+/* Background image */
+.join-community-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.45);
+    z-index: -1;
+}
+
+/* Section content */
+.join-community-section .container {
+    position: relative;
+    z-index: 1;
+    max-width: 850px;
 }
 
 .join-community-section h2,
 .join-community-section p,
 .join-community-section .eyebrow {
     color: white;
-}
-
-.join-community-section .container {
-    max-width: 850px;
 }
