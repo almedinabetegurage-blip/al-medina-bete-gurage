@@ -243,8 +243,8 @@ nav a[aria-current="page"] {
 ================================= */
 
 .section {
-  padding-top: 85px;
-  padding-bottom: 85px;
+  padding-top: 65px;
+  padding-bottom: 65px;
 }
 
 .section h2 {
@@ -257,6 +257,12 @@ nav a[aria-current="page"] {
 .section p {
   max-width: 760px;
   color: var(--muted);
+}
+
+/* Correct eyebrow color inside sections */
+
+.section .eyebrow {
+  color: var(--gold);
 }
 
 .highlights {
@@ -368,6 +374,16 @@ nav a[aria-current="page"] {
 }
 
 /* =================================
+   KEYBOARD ACCESSIBILITY
+================================= */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+/* =================================
    TABLET
 ================================= */
 
@@ -452,8 +468,8 @@ nav a[aria-current="page"] {
   }
 
   .section {
-    padding-top: 60px;
-    padding-bottom: 60px;
+    padding-top: 52px;
+    padding-bottom: 52px;
   }
 
   .cards {
@@ -487,4 +503,22 @@ nav a[aria-current="page"] {
     padding: 12px 20px;
   }
 }
+
+/* =================================
+   REDUCED MOTION ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
 
