@@ -15,6 +15,8 @@
   --border: #e5e2da;
 }
 
+/* RESET */
+
 * {
   margin: 0;
   padding: 0;
@@ -42,7 +44,9 @@ a {
   margin: auto;
 }
 
-/* HEADER */
+/* =================================
+   HEADER AND NAVIGATION
+================================= */
 
 .header {
   background: var(--white);
@@ -80,6 +84,7 @@ a {
   border: 2px solid var(--gold);
   flex-shrink: 0;
 }
+
 .site-logo {
   width: 65px;
   height: 65px;
@@ -102,7 +107,8 @@ nav a {
   transition: color 0.2s;
 }
 
-nav a:hover {
+nav a:hover,
+nav a[aria-current="page"] {
   color: var(--gold);
 }
 
@@ -115,8 +121,9 @@ nav a:hover {
   cursor: pointer;
 }
 
-/* HERO SECTION */
-
+/* =================================
+   HERO SECTIONS
+================================= */
 
 .hero {
   min-height: 530px;
@@ -128,18 +135,6 @@ nav a:hover {
   background-position: center;
   background-repeat: no-repeat;
 }
-/* Membership page background */
-.membership-hero {
-  background-image:
-    linear-gradient(rgba(15, 30, 45, 0.55), rgba(15, 30, 45, 0.55)),
-    url("../assets/join-community.png");
-}
-/* Contact page background */
-.contact-hero {
-  background-image:
-    linear-gradient(rgba(15, 30, 45, 0.30), rgba(15, 30, 45, 0.30)),
-    url("../assets/contact-background.png");
-}
 
 .hero-content {
   padding-top: 80px;
@@ -147,12 +142,12 @@ nav a:hover {
   max-width: 1120px;
 }
 
-.eyebrow {
-  color: var(--gold);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  margin-bottom: 16px;
+/* About and Events hero spacing */
+
+.hero-about .container,
+.hero-events .container {
+  padding-top: 80px;
+  padding-bottom: 80px;
 }
 
 .hero h1 {
@@ -169,7 +164,64 @@ nav a:hover {
   margin-bottom: 30px;
 }
 
-/* BUTTONS */
+/* Hero backgrounds */
+
+.hero-home {
+  background-image:
+    linear-gradient(
+      rgba(10, 20, 30, 0.55),
+      rgba(10, 20, 30, 0.55)
+    ),
+    url("../assets/gurage-home-background.png");
+}
+
+.hero-about {
+  background-image:
+    linear-gradient(
+      rgba(10, 20, 30, 0.55),
+      rgba(10, 20, 30, 0.55)
+    ),
+    url("../assets/images-2.jpeg");
+}
+
+.hero-events {
+  background-image:
+    linear-gradient(
+      rgba(10, 20, 30, 0.55),
+      rgba(10, 20, 30, 0.55)
+    ),
+    url("../assets/images.jpeg");
+}
+
+.membership-hero {
+  background-image:
+    linear-gradient(
+      rgba(15, 30, 45, 0.55),
+      rgba(15, 30, 45, 0.55)
+    ),
+    url("../assets/join-community.png");
+}
+
+.contact-hero {
+  background-image:
+    linear-gradient(
+      rgba(15, 30, 45, 0.30),
+      rgba(15, 30, 45, 0.30)
+    ),
+    url("../assets/contact-background.png");
+}
+
+/* =================================
+   TEXT AND BUTTONS
+================================= */
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+}
 
 .button {
   display: inline-block;
@@ -178,7 +230,7 @@ nav a:hover {
   padding: 13px 26px;
   border-radius: 5px;
   font-weight: 700;
-  transition: 0.2s;
+  transition: background 0.2s, transform 0.2s;
 }
 
 .button:hover {
@@ -186,7 +238,9 @@ nav a:hover {
   transform: translateY(-2px);
 }
 
-/* GENERAL SECTIONS */
+/* =================================
+   GENERAL SECTIONS
+================================= */
 
 .section {
   padding-top: 85px;
@@ -208,6 +262,18 @@ nav a:hover {
 .highlights {
   background: var(--cream);
 }
+
+.center {
+  text-align: center;
+}
+
+.center p {
+  margin: 0 auto 24px;
+}
+
+/* =================================
+   CARDS
+================================= */
 
 .cards {
   display: grid;
@@ -235,7 +301,7 @@ nav a:hover {
 }
 
 .card p {
-  margin-bottom: 20px;
+  margin-bottom: 12px;
 }
 
 .card a {
@@ -247,15 +313,47 @@ nav a:hover {
   color: var(--gold);
 }
 
-.center {
+/* =================================
+   JOIN OUR COMMUNITY
+   Retained for possible future use
+================================= */
+
+.join-community-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 380px;
+  padding: 100px 20px;
+  background-color: var(--navy);
+  color: var(--white);
   text-align: center;
 }
 
-.center p {
-  margin: 0 auto 24px;
+.join-community-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.45);
+  z-index: -1;
 }
 
-/* FOOTER */
+.join-community-section .container {
+  position: relative;
+  z-index: 1;
+  max-width: 850px;
+}
+
+.join-community-section h2,
+.join-community-section p,
+.join-community-section .eyebrow {
+  color: var(--white);
+}
+
+/* =================================
+   FOOTER
+================================= */
 
 .footer {
   background: var(--navy);
@@ -269,7 +367,31 @@ nav a:hover {
   margin: 5px 0;
 }
 
-/* MOBILE RESPONSIVENESS */
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 950px) {
+  .nav {
+    gap: 14px;
+  }
+
+  .brand {
+    max-width: 300px;
+  }
+
+  nav {
+    gap: 16px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* =================================
+   MOBILE
+================================= */
 
 @media (max-width: 768px) {
   .nav {
@@ -278,6 +400,13 @@ nav a:hover {
 
   .brand {
     font-size: 13px;
+    gap: 8px;
+    max-width: 80%;
+  }
+
+  .site-logo {
+    width: 54px;
+    height: 54px;
   }
 
   .menu-toggle {
@@ -296,6 +425,7 @@ nav a:hover {
     align-items: flex-start;
     gap: 18px;
     border-bottom: 1px solid var(--border);
+    margin-left: 0;
   }
 
   nav.active {
@@ -306,7 +436,9 @@ nav a:hover {
     min-height: 460px;
   }
 
-  .hero-content {
+  .hero-content,
+  .hero-about .container,
+  .hero-events .container {
     padding-top: 65px;
     padding-bottom: 65px;
   }
@@ -329,71 +461,30 @@ nav a:hover {
   }
 }
 
-/* Association photography backgrounds */
+/* =================================
+   SMALL MOBILE
+================================= */
 
-.hero-home {
-    background-image:
-        linear-gradient(rgba(10, 20, 30, 0.55),
-                        rgba(10, 20, 30, 0.55)),
-        url("../assets/gurage-home-background.png");
-    background-size: cover;
-    background-position: center;
+@media (max-width: 420px) {
+  .brand {
+    font-size: 11px;
+  }
+
+  .site-logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .card {
+    padding: 22px;
+  }
+
+  .button {
+    padding: 12px 20px;
+  }
 }
 
-.hero-about {
-    background-image:
-        linear-gradient(rgba(10, 20, 30, 0.55),
-                        rgba(10, 20, 30, 0.55)),
-        url("../assets/images-2.jpeg");
-    background-size: cover;
-    background-position: center;
-}
-
-.hero-events {
-    background-image:
-        linear-gradient(rgba(10, 20, 30, 0.55),
-                        rgba(10, 20, 30, 0.55)),
-        url("../assets/images.jpeg");
-    background-size: cover;
-    background-position: center;
-}
-
-
-
-/* Join Our Community */
-.join-community-section {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-
-    min-height: 380px;
-    padding: 100px 20px;
-
-    background-color: var(--navy);
-    color: white;
-    text-align: center;
-}
-
-/* Background image */
-.join-community-bg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: brightness(0.45);
-    z-index: -1;
-}
-
-/* Section content */
-.join-community-section .container {
-    position: relative;
-    z-index: 1;
-    max-width: 850px;
-}
-
-.join-community-section h2,
-.join-community-section p,
-.join-community-section .eyebrow {
-    color: white;
-}
