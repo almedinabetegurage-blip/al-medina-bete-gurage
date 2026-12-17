@@ -1,31 +1,36 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Al Medina BETE Gurage Association in Atlanta, Georgia.">
   <title>Contact Us | Al Medina BETE Gurage Association</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
 
-  
+<body>
 
 <header class="header">
   <div class="container nav">
+
     <a href="index.html" class="brand">
       <img
-  src="assets/association-logo.png"
-  alt="Al Medina BETE Gurage Association Logo"
-  class="site-logo"
->
+        src="assets/association-logo.png"
+        alt="Al Medina BETE Gurage Association Logo"
+        class="site-logo"
+      >
       <span>Al Medina BETE Gurage Association</span>
     </a>
 
-    <button class="menu-toggle"
+    <button
+      class="menu-toggle"
       id="menuToggle"
       aria-label="Toggle navigation"
-      aria-expanded="false">
+      aria-expanded="false"
+      aria-controls="navMenu"
+    >
       ☰
     </button>
 
@@ -34,58 +39,119 @@
       <a href="about.html">About Us</a>
       <a href="membership.html">Membership</a>
       <a href="events.html">Events</a>
-      <a href="contact.html">Contact</a>
+      <a href="contact.html" aria-current="page">Contact</a>
     </nav>
+
   </div>
 </header>
 
+<main>
 
+  <!-- Contact Hero -->
+  <section class="hero contact-hero">
+    <div class="container hero-content">
 
-  <main>
-    <section class="hero contact-hero">
-      <div class="container">
-        <h1>Contact Us</h1>
-        <p>We welcome questions and messages from our community.</p>
-      </div>
-    </section>
+      <p class="eyebrow">WE WOULD LOVE TO HEAR FROM YOU</p>
 
-    <section class="section">
-      <div class="container">
-        <h2>Get in Touch</h2>
-        <p>
-          For questions about the association, membership, or community
-          activities, contact us using the email below.
-        </p>
+      <h1>Contact Us</h1>
 
-        <div class="card">
-          <h3>Email</h3>
-          <p>
-            <a href="mailto:almedinabetegurage@gmail.com">
-              almedinabetegurage@gmail.com
-            </a>
-          </p>
-        </div>
+      <p>
+        Whether you have a question about membership,
+        community activities, or our association's mission,
+        we welcome your message.
+      </p>
 
-        <div class="card">
-          <h3>Location</h3>
-          <p>Atlanta, Georgia, USA</p>
-        </div>
-
-        <p>
-          Phone number, office address, and social media links
-          can be added after they are confirmed by the association.
-        </p>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <p>&copy; <span id="year"></span> Al Medina BETE Gurage Association.
-        All rights reserved.</p>
     </div>
-  </footer>
+  </section>
 
-  <script src="js/main.js"></script>
+  <!-- Contact Information -->
+  <section class="section container">
+
+    <p class="eyebrow">GET IN TOUCH</p>
+
+    <h2>Connect With Our Association</h2>
+
+    <p>
+      We welcome inquiries from community members,
+      prospective members, families, and organizations
+      interested in connecting with us.
+    </p>
+
+    <div class="cards" style="margin-top:30px">
+
+      <article class="card">
+        <h3>Email Us</h3>
+
+        <p>
+          For general questions, membership inquiries,
+          and community matters, contact us by email.
+        </p>
+
+        <p style="margin-top:15px">
+          <a href="mailto:almedinabetegurage@gmail.com">
+            almedinabetegurage@gmail.com
+          </a>
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Our Location</h3>
+
+        <p>
+          Al Medina BETE Gurage Association serves the
+          community in:
+        </p>
+
+        <p style="margin-top:15px">
+          <strong>Atlanta, Georgia, USA</strong>
+        </p>
+      </article>
+
+    </div>
+
+    <p style="margin-top:30px">
+      Additional contact information, including a phone
+      number, office address, and official social media
+      accounts, will be published when confirmed by
+      the association.
+    </p>
+
+  </section>
+
+  <!-- Closing Section -->
+  <section class="section highlights">
+    <div class="container">
+
+      <h2>Stay Connected</h2>
+
+      <p>
+        We look forward to hearing from you and building
+        a stronger, more connected community together.
+      </p>
+
+      <a href="membership.html" class="button">
+        Learn About Membership
+      </a>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+
+    <p>
+      © <span id="year"></span>
+      Al Medina BETE Gurage Association
+    </p>
+
+    <p>Atlanta, Georgia</p>
+
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+
 </body>
 </html>
