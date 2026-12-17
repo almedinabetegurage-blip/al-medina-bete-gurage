@@ -128,6 +128,12 @@ nav a:hover {
     linear-gradient(rgba(15, 30, 45, 0.55), rgba(15, 30, 45, 0.55)),
     url("../assets/join-community.png");
 }
+/* Contact page background */
+.contact-hero {
+  background-image:
+    linear-gradient(rgba(15, 30, 45, 0.30), rgba(15, 30, 45, 0.30)),
+    url("../assets/contact-background.png");
+}
 
 .hero-content {
   padding-top: 80px;
