@@ -1,31 +1,36 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover community gatherings, Islamic celebrations, and cultural events organized by Al Medina BETE Gurage Association.">
   <title>Events | Al Medina BETE Gurage Association</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
 
-  
+<body>
 
 <header class="header">
   <div class="container nav">
+
     <a href="index.html" class="brand">
       <img
-  src="assets/association-logo.png"
-  alt="Al Medina BETE Gurage Association Logo"
-  class="site-logo"
->
+        src="assets/association-logo.png"
+        alt="Al Medina BETE Gurage Association Logo"
+        class="site-logo"
+      >
       <span>Al Medina BETE Gurage Association</span>
     </a>
 
-    <button class="menu-toggle"
+    <button
+      class="menu-toggle"
       id="menuToggle"
       aria-label="Toggle navigation"
-      aria-expanded="false">
+      aria-expanded="false"
+      aria-controls="navMenu"
+    >
       ☰
     </button>
 
@@ -33,47 +38,180 @@
       <a href="index.html">Home</a>
       <a href="about.html">About Us</a>
       <a href="membership.html">Membership</a>
-      <a href="events.html">Events</a>
+      <a href="events.html" aria-current="page">Events</a>
       <a href="contact.html">Contact</a>
     </nav>
+
   </div>
 </header>
 
+<main>
 
-  <main>
-    <section class="hero hero-events">
-      <div class="container">
-        <h1>Community Events</h1>
-        <p>Stay connected with Al Medina BETE Gurage Association.</p>
-      </div>
-    </section>
+  <!-- Events Hero -->
+  <section class="hero hero-events">
+    <div class="container hero-content">
 
-    <section class="section">
-      <div class="container">
-        <h2>Upcoming Events</h2>
-        <p>Upcoming events will be announced here after confirmation
-          by the association.</p>
+      <p class="eyebrow">FAITH • CULTURE • COMMUNITY</p>
 
-        <div class="card">
-          <h3>Event announcements coming soon</h3>
-          <p>Please check back for confirmed dates, locations,
-            and registration information.</p>
-        </div>
+      <h1>Community Events</h1>
 
-        <h2>Past Events</h2>
-        <p>Photos and summaries of past association events will
-          be shared here when approved for publication.</p>
-      </div>
-    </section>
-  </main>
+      <p>
+        Bringing our community together through faith,
+        cultural heritage, family connections, and
+        shared experiences.
+      </p>
 
-  <footer>
-    <div class="container">
-      <p>&copy; <span id="year"></span> Al Medina BETE Gurage Association.
-        All rights reserved.</p>
+      <a href="#upcoming-events" class="button">
+        Explore Events
+      </a>
+
     </div>
-  </footer>
+  </section>
 
-  <script src="js/main.js"></script>
+  <!-- Upcoming Events -->
+  <section class="section container" id="upcoming-events">
+
+    <p class="eyebrow">STAY CONNECTED</p>
+
+    <h2>Upcoming Events</h2>
+
+    <p>
+      We look forward to bringing our community together
+      through Islamic celebrations, cultural gatherings,
+      and community activities.
+    </p>
+
+    <div class="card" style="margin-top:30px">
+
+      <h3>Event Announcements Coming Soon</h3>
+
+      <p>
+        Upcoming events will be announced here once
+        dates, locations, and other details have been
+        confirmed by the association.
+      </p>
+
+      <p style="margin-top:15px;font-size:14px">
+        Please check back for official announcements.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- Community Activities -->
+  <section class="section highlights">
+    <div class="container">
+
+      <h2>Community Activities</h2>
+
+      <p>
+        Our community hopes to create opportunities
+        for people of different generations to connect,
+        learn, celebrate, and support one another.
+      </p>
+
+      <div class="cards">
+
+        <article class="card">
+          <h3>Islamic Celebrations</h3>
+          <p>
+            Gatherings and celebrations marking important
+            occasions in the Islamic calendar.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Gurage Cultural Heritage</h3>
+          <p>
+            Opportunities to appreciate and preserve
+            Gurage language, traditions, and cultural identity.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Family and Community</h3>
+          <p>
+            Activities that strengthen relationships,
+            encourage unity, and bring families together.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Youth and Education</h3>
+          <p>
+            Future opportunities for younger generations
+            to learn about faith, heritage, and community.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Past Events -->
+  <section class="section container">
+
+    <p class="eyebrow">OUR COMMUNITY HISTORY</p>
+
+    <h2>Past Events</h2>
+
+    <p>
+      We look forward to sharing highlights and approved
+      photos from past association gatherings and
+      celebrations as this page grows.
+    </p>
+
+    <div class="card" style="margin-top:25px">
+
+      <h3>Community Memories</h3>
+
+      <p>
+        Photos and summaries will be published here
+        when they are available and approved for sharing.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- Closing Section -->
+  <section class="section highlights">
+    <div class="container">
+
+      <h2>Be Part of Our Community</h2>
+
+      <p>
+        Stay connected and participate in building
+        a stronger community for current and future
+        generations.
+      </p>
+
+      <a href="membership.html" class="button">
+        Become a Member
+      </a>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+
+    <p>
+      © <span id="year"></span>
+      Al Medina BETE Gurage Association
+    </p>
+
+    <p>Atlanta, Georgia</p>
+
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+
 </body>
+</html>
+
 </html>
