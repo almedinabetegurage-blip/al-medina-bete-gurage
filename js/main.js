@@ -9,25 +9,52 @@ document.addEventListener("DOMContentLoaded", function () {
   const navMenu = document.getElementById("navMenu");
 
   if (menuToggle && navMenu) {
-    menuToggle.addEventListener("click", function () {
-      navMenu.classList.toggle("active");
 
-      const isExpanded =
-        navMenu.classList.contains("active");
+    function closeMenu() {
+      navMenu.classList.remove("active");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
+
+    menuToggle.addEventListener("click", function () {
+
+      const isOpen = navMenu.classList.toggle("active");
 
       menuToggle.setAttribute(
         "aria-expanded",
-        String(isExpanded)
+        String(isOpen)
       );
+
     });
 
     // Close menu after selecting a navigation link
     navMenu.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        navMenu.classList.remove("active");
-        menuToggle.setAttribute("aria-expanded", "false");
-      });
+
+      link.addEventListener("click", closeMenu);
+
     });
+
+    // Close menu when clicking outside navigation
+    document.addEventListener("click", function (event) {
+
+      if (
+        !navMenu.contains(event.target) &&
+        !menuToggle.contains(event.target)
+      ) {
+        closeMenu();
+      }
+
+    });
+
+    // Close menu using Escape key
+    document.addEventListener("keydown", function (event) {
+
+      if (event.key === "Escape") {
+        closeMenu();
+        menuToggle.focus();
+      }
+
+    });
+
   }
 
   // Automatically update copyright year
@@ -38,3 +65,4 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 });
+
