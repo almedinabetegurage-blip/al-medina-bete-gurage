@@ -1,7 +1,9 @@
-
 /* ==========================================
    AL MEDINA BETE GURAGE ASSOCIATION
    Ornamental Islamic Community Popup
+   (matches the approved mockup)
+   Everything is sized in "em", so the whole
+   popup scales like one poster.
 ========================================== */
 
 .reminder-overlay {
@@ -9,11 +11,11 @@
   inset: 0;
   z-index: 99999;
   display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background: rgba(5, 13, 25, 0.78);
-  backdrop-filter: blur(6px);
+  overflow-y: auto;
+  padding: 18px 14px;
+  background: rgba(5, 13, 25, 0.72);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
 }
 
 .reminder-overlay.is-visible {
@@ -23,376 +25,473 @@
 
 @keyframes reminderFadeIn {
   from { opacity: 0; }
-  to { opacity: 1; }
+  to   { opacity: 1; }
 }
-
-/* Outer ornamental gold arch */
 
 .reminder-popup {
+  --gold: #e8c36e;
+  --gold-deep: #b98632;
+  --navy: #0b2a4e;
+  --navy-deep: #071d35;
+  --cream: #fbf1d8;
+
   position: relative;
-  isolation: isolate;
   width: 100%;
-  max-width: 540px;
-  max-height: calc(100vh - 32px);
-  max-height: calc(100dvh - 32px);
-  overflow-y: auto;
-  padding: 7px;
-  border: 2px solid #e5bd61;
-  border-radius: 48% 48% 24px 24px / 13% 13% 24px 24px;
-  background: linear-gradient(
-    135deg,
-    #f7df9c,
-    #b98632 35%,
-    #f5d889 65%,
-    #a97928
-  );
-  box-shadow:
-    0 25px 70px rgba(0, 0, 0, 0.55),
-    0 0 25px rgba(219, 174, 82, 0.22);
-  scrollbar-width: thin;
-  scrollbar-color: #c49a45 #142b45;
+  max-width: 560px;
+  margin: auto;
+  font-size: clamp(13px, 2.85vw, 16px);
+  font-family: "Montserrat", Arial, Helvetica, sans-serif;
 }
 
-/* Inner navy arch */
+/* ---------- Mosque-arch shape ---------- */
 
-.reminder-inner {
+.reminder-shape {
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding: 38px 25px 24px;
-  border: 1px solid rgba(255, 224, 151, 0.65);
-  border-radius: 48% 48% 17px 17px / 13% 13% 17px 17px;
-  background:
-    radial-gradient(
-      circle at 50% 8%,
-      rgba(212, 169, 85, 0.22),
-      transparent 28%
-    ),
-    repeating-linear-gradient(
-      45deg,
-      rgba(255,255,255,0.018) 0,
-      rgba(255,255,255,0.018) 1px,
-      transparent 1px,
-      transparent 12px
-    ),
-    linear-gradient(155deg, #183c5d, #071d35 75%, #142b45);
+  padding: 5.4em 0 2.7em;
 }
 
-/* Decorative inner gold border */
-
-.reminder-inner::before {
-  content: "";
+.reminder-bg {
   position: absolute;
-  z-index: -1;
-  inset: 13px;
-  border: 1px solid rgba(222, 183, 101, 0.45);
-  border-radius: inherit;
-  pointer-events: none;
-}
-
-/* Subtle geometric ornament */
-
-.reminder-inner::after {
-  content: "✧   ✦   ✧";
-  position: absolute;
-  top: 15px;
-  left: 0;
+  inset: 0;
   width: 100%;
-  color: rgba(225, 190, 112, 0.35);
-  font-size: 13px;
-  letter-spacing: 13px;
-  text-align: center;
+  height: 100%;
+  overflow: visible;
+  z-index: 0;
   pointer-events: none;
+  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.55));
 }
 
-/* Visible close button */
+.reminder-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Close button ---------- */
 
 .reminder-close {
   position: absolute;
-  top: 15px;
-  right: 17px;
-  z-index: 50;
+  top: 3.4em;
+  right: 4%;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 2.9em;
+  height: 2.9em;
   padding: 0;
-  border: 2px solid #e7c477;
+  border: 0.17em solid var(--gold);
   border-radius: 50%;
-  color: #ffffff;
-  background: #102943;
+  color: #fff;
+  background: radial-gradient(circle at 35% 30%, #123b63, #071d35);
   font-family: Arial, sans-serif;
-  font-size: 27px;
+  font-size: 1.15em;
   line-height: 1;
   cursor: pointer;
-  box-shadow: 0 3px 12px rgba(0,0,0,.3);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+.reminder-close svg {
+  width: 52%;
+  height: 52%;
 }
 
 .reminder-close:hover {
-  color: #142b45;
-  background: #e7c477;
+  background: var(--gold);
+  color: var(--navy-deep);
 }
 
-/* Association identity */
+/* ---------- Skyline, crescent & star ---------- */
+
+.reminder-skyline {
+  position: absolute;
+  top: 1.5em;
+  left: 50%;
+  z-index: 1;
+  width: 15.5em;
+  height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 0 0.6em rgba(240, 201, 110, 0.35));
+}
+
+/* ---------- Association ribbon ---------- */
 
 .reminder-brand {
-  margin-bottom: 10px;
-  color: #e7c477;
-  font-family: Arial, sans-serif;
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 2.5px;
+  position: relative;
+  width: 58%;
+  margin: 0 auto;
+  padding: 0.62em 0;
+  color: var(--navy-deep);
+  background: linear-gradient(180deg, #f9e3a0, #d8a947 55%, #f2cf7c);
+  clip-path: polygon(5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%, 0 50%);
+  font-size: 0.95em;
+  font-weight: 800;
+  letter-spacing: 0.04em;
   text-align: center;
+  text-transform: uppercase;
+  box-shadow: inset 0 0 0 0.12em rgba(255, 255, 255, 0.35);
 }
 
-/* Crescent decoration */
-
-.reminder-emblem {
-  margin-bottom: 8px;
-  color: #f0c96e;
-  font-size: 37px;
-  line-height: 1;
-  text-align: center;
-  text-shadow: 0 0 15px rgba(240, 201, 110, .35);
-}
+/* ---------- Headline ---------- */
 
 .reminder-popup h2 {
-  margin: 0;
-  color: #ffffff;
-  font-family: Georgia, serif;
-  font-size: clamp(25px, 5vw, 36px);
-  line-height: 1.12;
+  margin: 0.55em 0 0;
+  color: #fff;
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: 2.45em;
+  font-weight: 800;
+  line-height: 1.04;
   text-align: center;
+  text-shadow: 0 0.04em 0.12em rgba(0, 0, 0, 0.45);
 }
 
 .reminder-highlight {
   display: block;
-  margin-top: 3px;
-  color: #edc46c;
+  color: #f0c562;
+  background: linear-gradient(180deg, #ffe79f, #e0a93f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .reminder-intro {
-  max-width: 380px;
-  margin: 12px auto 16px;
-  color: #f3e9d6;
-  font-family: Arial, sans-serif;
-  font-size: 13px;
-  line-height: 1.5;
+  margin: 0.25em 0 0.9em;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.22em;
+  font-style: italic;
+  line-height: 1.25;
   text-align: center;
 }
 
-/* Gold ornamental divider */
+/* ---------- Dues title with side lines ---------- */
 
-.reminder-divider {
+.reminder-dues-wrap {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin: 17px 0;
-  color: #e5bd61;
-  font-size: 19px;
+  justify-content: center;
+  margin: 0 6%;
 }
 
-.reminder-divider::before,
-.reminder-divider::after {
+.reminder-dues-wrap::before,
+.reminder-dues-wrap::after {
   content: "";
   flex: 1;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #e5bd61,
-    transparent
-  );
+  height: 0.14em;
+  background: linear-gradient(90deg, transparent, var(--gold));
 }
 
-/* Monthly dues */
+.reminder-dues-wrap::after {
+  background: linear-gradient(270deg, transparent, var(--gold));
+}
 
 .reminder-dues-title {
-  display: table;
-  margin: 0 auto 13px;
-  padding: 9px 23px;
-  border: 1px solid #e5bd61;
-  border-radius: 30px;
-  color: #ffffff;
-  background: #102943;
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 1px;
+  position: relative;
+  padding: 0.62em 1.5em;
+  border: 0.15em solid var(--gold);
+  border-radius: 2em;
+  color: #fff;
+  background: linear-gradient(180deg, #123b63, #082444);
+  font-size: 1.12em;
+  font-weight: 800;
+  letter-spacing: 0.02em;
   text-align: center;
+  box-shadow: 0 0 0 0.12em rgba(7, 29, 53, 0.7);
 }
+
+.reminder-dues-title::before {
+  content: "";
+  position: absolute;
+  top: -0.62em;
+  left: 50%;
+  width: 0.7em;
+  height: 0.7em;
+  background: var(--gold);
+  transform: translateX(-50%) rotate(45deg) scale(0.8);
+}
+
+/* ---------- Price cards ---------- */
 
 .reminder-prices {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 0.8em;
+  margin: 0.45em 11% 0 17%;
 }
 
 .reminder-price {
-  padding: 13px 8px;
-  border: 2px solid #e4bd69;
-  border-radius: 42px 42px 15px 15px;
-  color: #142b45;
-  background: linear-gradient(145deg, #fffdf5, #f8e9c6);
-  font-family: Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8em;
+  padding: 0.55em 0.4em;
+  border: 0.2em solid #e4bd69;
+  border-radius: 1.5em;
+  color: var(--navy);
+  background: linear-gradient(180deg, #fffaf0, #f7e7c2);
   text-align: center;
-  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+  box-shadow:
+    0 0.25em 0.8em rgba(0, 0, 0, 0.3),
+    inset 0 0 0 0.12em rgba(255, 255, 255, 0.7);
+}
+
+.reminder-price-icon {
+  flex: none;
+  width: 3em;
+  height: 3em;
+  fill: #123a63;
+}
+
+.reminder-price-text {
+  line-height: 1.02;
 }
 
 .reminder-price span {
   display: block;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 1px;
+  font-size: 1.02em;
+  font-weight: 800;
+  letter-spacing: 0.02em;
 }
 
 .reminder-price strong {
   display: block;
-  margin: 4px 0;
-  font-size: 32px;
+  font-size: 2.35em;
+  font-weight: 800;
+  line-height: 1.02;
 }
 
 .reminder-price small {
-  font-size: 12px;
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 1.05em;
+  font-weight: 700;
 }
 
-/* Donation panel */
+/* ---------- Donation panel ---------- */
 
 .reminder-donation {
   position: relative;
-  margin-top: 14px;
-  padding: 15px 17px;
-  border: 2px solid #e2bd6c;
-  border-radius: 22px 48px 22px 48px;
-  color: #142b45;
-  background: linear-gradient(120deg, #fffaf0, #f5e4bd);
-  font-family: Arial, sans-serif;
-  text-align: left;
-  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin: 0.7em 6% 0;
+  padding: 0.85em 2.2em 0.85em 2.1em;
+  border: 0.17em solid #e6c370;
+  border-radius: 1.4em 3.4em 1.4em 3.4em / 1.4em 50% 1.4em 50%;
+  color: var(--navy);
+  background: linear-gradient(180deg, #fffaf0, #f6e6be);
+  text-decoration: none;
+  box-shadow:
+    0 0.3em 0.9em rgba(0, 0, 0, 0.3),
+    inset 0 0 0 0.1em rgba(255, 255, 255, 0.7);
+}
+
+.reminder-donation-icon {
+  flex: none;
+  width: 4em;
+  height: 4em;
+}
+
+.reminder-donation-line {
+  flex: none;
+  align-self: stretch;
+  width: 0.17em;
+  margin: 0.2em 0;
+  background: linear-gradient(180deg, #d9a83e, #b98632);
 }
 
 .reminder-donation h3 {
-  margin: 0 0 6px;
-  color: #142b45;
-  font-family: Georgia, serif;
-  font-size: 20px;
+  margin: 0;
+  color: var(--navy-deep);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.95em;
+  font-weight: 800;
+  line-height: 1.05;
 }
 
 .reminder-donation p {
-  margin: 0;
-  color: #40546a;
-  font-size: 12px;
-  line-height: 1.5;
+  margin: 0.2em 0 0;
+  color: #12263d;
+  font-family: Georgia, serif;
+  font-size: 0.93em;
+  font-style: italic;
+  line-height: 1.22;
 }
 
-/* Zelle contact panel */
+.reminder-donation:hover {
+  filter: brightness(1.03);
+}
+
+/* ---------- Zelle panel ---------- */
 
 .reminder-zelle {
-  margin-top: 14px;
-  padding: 13px;
-  border: 1px solid #e5bd61;
-  border-radius: 40px;
-  color: #ffffff;
-  background: rgba(4, 19, 36, .8);
-  font-family: Arial, sans-serif;
+  margin: 0.7em 3% 0;
+  padding: 0.65em 1.5em 0.5em;
+  border: 0.15em solid var(--gold);
+  border-radius: 3em;
+  color: #fff;
+  background: linear-gradient(180deg, #0a2b50, #061b34);
+  box-shadow:
+    0 0 0 0.14em rgba(7, 29, 53, 0.85),
+    0 0.3em 0.9em rgba(0, 0, 0, 0.4);
+}
+
+.reminder-zelle-row {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.reminder-zelle-logo {
+  flex: none;
+  padding: 0.3em 0.55em;
+  border-radius: 0.4em;
+  color: #fff;
+  background: #6d1ed4;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.9em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.reminder-zelle-line {
+  flex: none;
+  align-self: stretch;
+  width: 0.17em;
+  background: linear-gradient(180deg, #e6b94e, #b98632);
+}
+
+.reminder-zelle-text {
+  flex: 1;
   text-align: center;
 }
 
-.reminder-zelle strong {
+.reminder-zelle-text strong {
   display: block;
-  color: #edc46c;
-  font-size: 15px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.28em;
+  font-weight: 700;
+  line-height: 1.15;
 }
 
-.reminder-zelle p {
-  margin: 6px 0;
-  color: #ffffff;
-  font-size: 17px;
-  font-weight: bold;
+.reminder-zelle-text p {
+  margin: 0;
+  color: #f0c562;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.85em;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
 }
 
 .reminder-zelle small {
   display: block;
-  color: #e8ddc7;
-  font-size: 10px;
-  line-height: 1.4;
+  margin-top: 0.15em;
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: 0.93em;
+  font-style: italic;
+  text-align: center;
 }
 
-/* Main gold action button */
+/* ---------- Main gold button ---------- */
 
 .reminder-action {
   display: block;
-  margin: 16px auto 9px;
-  padding: 13px 20px;
-  border: 2px solid #f8dfa0;
-  border-radius: 40px;
-  color: #142b45;
-  background: linear-gradient(135deg, #f7dc91, #c49337);
-  font-family: Arial, sans-serif;
-  font-size: 14px;
-  font-weight: bold;
+  width: 56%;
+  margin: 0.8em auto 0;
+  padding: 0.7em 1em;
+  border: 0.14em solid #fbe6a6;
+  border-radius: 3em;
+  color: var(--navy-deep);
+  background: linear-gradient(180deg, #fbe39a, #e1b04c 55%, #c9962f);
+  font-size: 1.12em;
+  font-weight: 800;
   text-align: center;
   text-decoration: none;
-  box-shadow: 0 5px 16px rgba(0,0,0,.3);
+  box-shadow:
+    0 0.35em 0.9em rgba(0, 0, 0, 0.4),
+    inset 0 0.08em 0 rgba(255, 255, 255, 0.6);
+  transition: filter 0.15s ease, transform 0.15s ease;
 }
 
 .reminder-action:hover {
-  filter: brightness(1.1);
+  filter: brightness(1.08);
   transform: translateY(-1px);
 }
 
-/* Maybe later */
+/* ---------- Maybe later (outside the arch) ---------- */
 
 .reminder-dismiss {
   display: block;
-  margin: 8px auto 0;
-  padding: 5px 12px;
+  margin: 0.9em auto 0;
+  padding: 0.3em 0.8em;
   border: 0;
-  color: #f0dcae;
+  color: #fff;
   background: transparent;
   font-family: Georgia, serif;
-  font-size: 13px;
+  font-size: 1.3em;
+  font-style: italic;
   text-decoration: underline;
+  text-underline-offset: 0.18em;
   cursor: pointer;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
 }
 
-/* Mobile adjustments */
+/* ---------- Lantern ---------- */
 
-@media (max-width: 480px) {
-  .reminder-popup {
-    max-width: 390px;
-    padding: 5px;
+.reminder-lantern {
+  position: absolute;
+  top: 19%;
+  left: 1.5%;
+  z-index: 5;
+  width: 17%;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 0 0.9em rgba(255, 190, 70, 0.45));
+}
+
+/* ---------- Focus & motion ---------- */
+
+.reminder-popup button:focus-visible,
+.reminder-popup a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 420px) {
+  .reminder-prices {
+    margin-left: 15%;
+    margin-right: 6%;
+    gap: 0.5em;
   }
 
-  .reminder-inner {
-    padding: 34px 15px 19px;
+  .reminder-price {
+    gap: 0.4em;
   }
 
-  .reminder-close {
-    top: 12px;
-    right: 12px;
-    width: 34px;
-    height: 34px;
-  }
-
-  .reminder-popup h2 {
-    font-size: 26px;
-  }
-
-  .reminder-price strong {
-    font-size: 27px;
+  .reminder-price-icon {
+    width: 2.2em;
+    height: 2.2em;
   }
 
   .reminder-donation {
-    padding: 12px;
+    padding-left: 1.4em;
+    padding-right: 1.6em;
+    gap: 0.7em;
+  }
+
+  .reminder-donation-icon {
+    width: 3em;
+    height: 3em;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reminder-overlay.is-visible {
-    animation: none;
-  }
+  .reminder-overlay.is-visible { animation: none; }
+  .reminder-action { transition: none; }
 }
 
 
