@@ -1,12 +1,14 @@
 
-// Al Medina BETE Gurage Association
-// Separate Membership and Donation Reminder
+// =========================================
+// AL MEDINA BETE GURAGE ASSOCIATION
+// Ornamental Membership & Donation Reminder
+// =========================================
 
 document.addEventListener("DOMContentLoaded", function () {
 
   const STORAGE_KEY = "communityReminderDismissed";
 
-  // Do not show again during the same browser session.
+  // Show only once during each browser session.
   try {
     if (sessionStorage.getItem(STORAGE_KEY) === "true") {
       return;
@@ -28,54 +30,91 @@ document.addEventListener("DOMContentLoaded", function () {
       aria-labelledby="reminderTitle"
     >
 
-      <button
-        type="button"
-        class="reminder-close"
-        aria-label="Close reminder"
-      >&times;</button>
+      <div class="reminder-inner">
 
-      <p class="reminder-eyebrow">
-        AL MEDINA BETE GURAGE ASSOCIATION
-      </p>
+        <button
+          type="button"
+          class="reminder-close"
+          aria-label="Close reminder"
+        >&times;</button>
 
-      <h2 id="reminderTitle">Support Our Community</h2>
+        <div class="reminder-brand">
+          AL MEDINA BETE GURAGE
+        </div>
 
-      <p>
-        Together, we can strengthen our community, preserve our
-        heritage, and build a better future for the next generation.
-      </p>
+        <div class="reminder-emblem" aria-hidden="true">
+          ☪
+        </div>
 
-      <div class="reminder-item">
-        <h3>Membership Payments</h3>
-        <p>
-          Remember to keep your monthly membership dues up to date.
-          Your membership supports our shared community goals.
+        <h2 id="reminderTitle">
+          Together We Build.
+          <span class="reminder-highlight">
+            Together We Give.
+          </span>
+        </h2>
+
+        <p class="reminder-intro">
+          Your contribution keeps our community growing
+          and helps build a lasting future for generations.
         </p>
-        <a href="membership.html">Membership Information</a>
+
+        <div class="reminder-divider" aria-hidden="true">
+          ✦
+        </div>
+
+        <div class="reminder-dues-title">
+          MONTHLY DUES REMINDER
+        </div>
+
+        <div class="reminder-prices">
+
+          <div class="reminder-price">
+            <span>SINGLE</span>
+            <strong>$15</strong>
+            <small>per month</small>
+          </div>
+
+          <div class="reminder-price">
+            <span>FAMILY</span>
+            <strong>$20</strong>
+            <small>per month</small>
+          </div>
+
+        </div>
+
+        <div class="reminder-donation">
+          <h3>♡ Make a Donation</h3>
+          <p>
+            Help support Islamic gatherings, Gurage cultural
+            celebrations, youth activities, and families in need.
+            Every contribution helps our community move forward.
+          </p>
+        </div>
+
+        <div class="reminder-zelle">
+          <strong>Zelle Payment Contact</strong>
+          <p>(XXX) XXX-XXXX</p>
+          <small>
+            Temporary placeholder. Official payment details
+            will be announced once available.
+          </small>
+        </div>
+
+        <a
+          class="reminder-action"
+          href="membership.html"
+        >
+          SUPPORT OUR COMMUNITY →
+        </a>
+
+        <button
+          type="button"
+          class="reminder-dismiss"
+        >
+          Maybe Later
+        </button>
+
       </div>
-
-      <div class="reminder-item">
-        <h3>Make a Donation</h3>
-        <p>
-          Any donation makes a difference. Your generosity supports
-          community events, religious gatherings, youth activities,
-          and families in need.
-        </p>
-        <a href="contact.html">Contact the Association</a>
-      </div>
-
-      <div class="reminder-notice">
-        <strong>Zelle payments coming soon</strong>
-        <p>
-          Our association is preparing its Zelle payment option.
-          Official payment instructions will be shared once ready.
-        </p>
-      </div>
-
-      <button type="button" class="reminder-dismiss">
-        Close
-      </button>
-
     </section>
   `;
 
@@ -97,12 +136,14 @@ document.addEventListener("DOMContentLoaded", function () {
   closeButton.addEventListener("click", closePopup);
   dismissButton.addEventListener("click", closePopup);
 
+  // Close when clicking outside the popup.
   popup.addEventListener("click", function (event) {
     if (event.target === popup) {
       closePopup();
     }
   });
 
+  // Close with Escape key.
   document.addEventListener("keydown", function (event) {
     if (
       event.key === "Escape" &&
@@ -112,10 +153,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  // Show after four seconds.
+  // Display popup after four seconds.
   window.setTimeout(function () {
     popup.classList.add("is-visible");
     closeButton.focus();
   }, 4000);
 
 });
+
