@@ -567,5 +567,24 @@ button:focus-visible {
 }
 
 
+/* Donation page green pledge buttons */
+.donation-btn {
+  display: inline-block;
+  background-color: #315C48;
+  color: #ffffff !important;
+  padding: 14px 30px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid #315C48;
+  transition: background-color 0.3s ease;
+}
+
+.donation-btn:hover {
+  background-color: #244735;
+  border-color: #244735;
+  color: #ffffff !important;
+}
+
 
 
