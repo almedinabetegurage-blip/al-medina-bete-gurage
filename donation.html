@@ -11,26 +11,41 @@
 
 <body>
 
-  <header>
-    <div class="container">
-      <a href="index.html" class="brand">
-        <img src="assets/association-logo.png"
-             alt="Al Medina BETE Gurage Association Logo">
-        <span>Al Medina BETE Gurage Association</span>
-      </a>
+  
+<header class="header">
+  <div class="container nav">
 
-      <button id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <a href="index.html" class="brand">
+      <img
+        src="assets/association-logo.png"
+        alt="Al Medina BETE Gurage Association Logo"
+        class="site-logo"
+      >
+      <span>Al Medina BETE Gurage Association</span>
+    </a>
 
-      <nav id="navMenu">
-        <a href="index.html">Home</a>
-        <a href="about.html">About Us</a>
-        <a href="membership.html">Membership</a>
-        <a href="events.html">Events</a>
-        <a href="donation.html" class="active">Donation</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-    </div>
-  </header>
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      aria-label="Toggle navigation"
+      aria-expanded="false"
+      aria-controls="navMenu"
+    >
+      ☰
+    </button>
+
+    <nav id="navMenu" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="membership.html">Membership</a>
+      <a href="events.html">Events</a>
+      <a href="donation.html" aria-current="page">Donation</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+  </div>
+</header>
+
 
   <main>
 
