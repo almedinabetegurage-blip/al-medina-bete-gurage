@@ -1,1 +1,392 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="Volunteer with Al Medina BETE Gurage Association in Atlanta, Georgia. Share your time and skills to strengthen our community and preserve our heritage."
+  >
+
+  <title>Volunteer | Al Medina BETE Gurage Association</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+
+  <style>
+    .volunteer-page {
+      color: #26364a;
+    }
+
+    .volunteer-hero {
+      background:
+        linear-gradient(rgba(16, 39, 49, 0.78), rgba(16, 39, 49, 0.78)),
+        linear-gradient(135deg, #315c48, #172b46);
+      color: #fff;
+      text-align: center;
+      padding: 95px 20px;
+    }
+
+    .volunteer-hero .hero-content {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .volunteer-hero .eyebrow {
+      color: #e6c778;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+
+    .volunteer-hero h1 {
+      color: #fff;
+      font-family: Georgia, serif;
+      font-size: clamp(36px, 5vw, 58px);
+      margin: 18px 0;
+    }
+
+    .volunteer-hero p {
+      max-width: 720px;
+      margin: 0 auto 28px;
+      line-height: 1.8;
+      font-size: 17px;
+      color: #f3eee2;
+    }
+
+    .volunteer-content {
+      max-width: 1150px;
+      margin: auto;
+      padding: 70px 20px;
+    }
+
+    .volunteer-heading {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 40px;
+    }
+
+    .volunteer-heading h2 {
+      color: #172b46;
+      font-family: Georgia, serif;
+      font-size: 34px;
+      margin-bottom: 15px;
+    }
+
+    .volunteer-heading p {
+      line-height: 1.8;
+      color: #5c6672;
+    }
+
+    .volunteer-opportunities {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+
+    .volunteer-card {
+      background: #fff;
+      border: 1px solid #e9e1d1;
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 6px 22px rgba(23, 43, 70, 0.07);
+    }
+
+    .volunteer-card .number {
+      display: inline-flex;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #f4ead0;
+      color: #8b6825;
+      font-weight: 800;
+      margin-bottom: 15px;
+    }
+
+    .volunteer-card h3 {
+      color: #172b46;
+      font-size: 19px;
+      margin: 0 0 12px;
+    }
+
+    .volunteer-card p {
+      color: #626d79;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .volunteer-message {
+      background: #f6f1e7;
+      border-left: 5px solid #c6a04a;
+      border-radius: 12px;
+      padding: 28px;
+      margin-top: 45px;
+    }
+
+    .volunteer-message h3 {
+      color: #172b46;
+      margin-top: 0;
+    }
+
+    .volunteer-message p {
+      line-height: 1.8;
+      margin-bottom: 0;
+    }
+
+    .volunteer-cta {
+      background: #172b46;
+      color: #fff;
+      text-align: center;
+      padding: 65px 20px;
+    }
+
+    .volunteer-cta h2 {
+      color: #fff;
+      font-family: Georgia, serif;
+      font-size: 34px;
+      margin: 0 0 15px;
+    }
+
+    .volunteer-cta p {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: #eee8dc;
+      line-height: 1.8;
+    }
+
+    .volunteer-cta .button {
+      display: inline-block;
+      background: #c6a04a;
+      color: #172b46;
+      padding: 14px 30px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 800;
+      transition: background 0.2s ease;
+    }
+
+    .volunteer-cta .button:hover {
+      background: #e0c477;
+    }
+
+    .volunteer-note {
+      font-size: 13px;
+      margin-top: 18px;
+      color: #d9d5ca;
+    }
+
+    @media (max-width: 600px) {
+      .volunteer-hero {
+        padding: 65px 18px;
+      }
+
+      .volunteer-content {
+        padding: 50px 18px;
+      }
+
+      .volunteer-heading h2,
+      .volunteer-cta h2 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav">
+
+      <a href="index.html" class="brand">
+        <img
+          src="assets/association-logo.png"
+          alt="Al Medina BETE Gurage Association Logo"
+          class="site-logo"
+        >
+        <span>Al Medina BETE Gurage Association</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="navMenu"
+      >
+        ☰
+      </button>
+
+      <nav id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="membership.html">Membership</a>
+        <a href="events.html">Events</a>
+        <a href="donation.html">Donation</a>
+        <a href="volunteer.html" aria-current="page">Volunteer</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="volunteer-page">
+
+    <!-- Hero -->
+    <section class="volunteer-hero">
+      <div class="hero-content">
+
+        <div class="eyebrow">Serve • Support • Strengthen</div>
+
+        <h1>Be Part of the Good We Do</h1>
+
+        <p>
+          Strong communities are built by people who care.
+          Share your time, skills, and dedication to help strengthen
+          our Islamic faith, preserve our Gurage heritage, and support
+          future generations.
+        </p>
+
+        <a href="#volunteer-opportunities" class="button">
+          Explore Volunteer Opportunities
+        </a>
+
+      </div>
+    </section>
+
+    <!-- Introduction and opportunities -->
+    <section class="volunteer-content" id="volunteer-opportunities">
+
+      <div class="volunteer-heading">
+        <h2>Your Time Can Make a Difference</h2>
+
+        <p>
+          Whether you can offer a few hours or ongoing support,
+          your contribution matters. We welcome people with different
+          skills, experiences, and interests.
+        </p>
+      </div>
+
+      <div class="volunteer-opportunities">
+
+        <article class="volunteer-card">
+          <div class="number">01</div>
+          <h3>Community Events</h3>
+          <p>
+            Help organize community gatherings, celebrations,
+            programs, and special occasions.
+          </p>
+        </article>
+
+        <article class="volunteer-card">
+          <div class="number">02</div>
+          <h3>Youth Activities</h3>
+          <p>
+            Support activities that help children and young people
+            develop positive relationships and stay connected
+            to their faith and heritage.
+          </p>
+        </article>
+
+        <article class="volunteer-card">
+          <div class="number">03</div>
+          <h3>Religious Activities</h3>
+          <p>
+            Assist with religious gatherings and activities
+            that strengthen our shared Islamic values.
+          </p>
+        </article>
+
+        <article class="volunteer-card">
+          <div class="number">04</div>
+          <h3>Cultural Preservation</h3>
+          <p>
+            Help preserve Gurage language, traditions,
+            history, and cultural heritage for future generations.
+          </p>
+        </article>
+
+        <article class="volunteer-card">
+          <div class="number">05</div>
+          <h3>Community Support</h3>
+          <p>
+            Help support families, neighbors, and individuals
+            who may need assistance within our community.
+          </p>
+        </article>
+
+        <article class="volunteer-card">
+          <div class="number">06</div>
+          <h3>Administration & Technology</h3>
+          <p>
+            Contribute your skills in communication,
+            organization, technology, website support,
+            and other administrative activities.
+          </p>
+        </article>
+
+      </div>
+
+      <!-- Membership clarification -->
+      <div class="volunteer-message">
+        <h3>Everyone Is Welcome to Volunteer</h3>
+
+        <p>
+          You do not have to be a registered member of
+          Al Medina BETE Gurage Association to express interest
+          in volunteering. We welcome community-minded individuals
+          who want to contribute their time and skills.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- Registration call to action -->
+    <section class="volunteer-cta">
+
+      <h2>Give Your Time. Make a Difference.</h2>
+
+      <p>
+        Your willingness to serve can help create meaningful
+        opportunities, strengthen relationships, and build
+        a lasting foundation for our community.
+      </p>
+
+      <a
+        class="button"
+        href="https://docs.google.com/forms/d/e/1FAIpQLSc_d8qPBOezIMeDMn5KUpk7UxcN18a7oma7han4cJlUskSbwg/viewform"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Become a Volunteer
+      </a>
+
+      <p class="volunteer-note">
+        JazakAllahu Khairan for your willingness to serve.
+      </p>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer style="background:#10243b;color:#eee8dc;text-align:center;padding:25px 15px;">
+    <p style="margin:0;">
+      &copy; <span id="currentYear"></span>
+      Al Medina BETE Gurage Association. All rights reserved.
+    </p>
+  </footer>
+
+  <script>
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
+
