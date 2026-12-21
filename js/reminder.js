@@ -269,8 +269,8 @@ document.addEventListener("DOMContentLoaded", function () {
             </small>
           </div>
 
-          <!-- Membership action -->
-          <a class="reminder-action" href="membership.html">
+          <!-- Membership action: now links to Donation page -->
+          <a class="reminder-action" href="donation.html">
             Support Our Community &rarr;
           </a>
 
@@ -325,4 +325,5 @@ document.addEventListener("DOMContentLoaded", function () {
   }, 4000);
 
 });
+
 
