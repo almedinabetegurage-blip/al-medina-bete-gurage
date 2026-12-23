@@ -1,32 +1,9 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://almedinabetegurage-blip.github.io/al-medina-bete-gurage/</loc>
-  </url>
-
-  <url>
-    <loc>https://almedinabetegurage-blip.github.io/al-medina-bete-gurage/about.html</loc>
-  </url>
-
-  <url>
-    <loc>https://almedinabetegurage-blip.github.io/al-medina-bete-gurage/membership.html</loc>
-  </url>
-
-  <url>
-    <loc>https://almedinabetegurage-blip.github.io/al-medina-bete-gurage/events.html</loc>
-  </url>
-
-  <url>
-    <loc>https://almedinabetegurage-blip.github.io/al-medina-bete-gurage/donation.html</loc>
-  </url>
-
-  <url>
-    <loc>https://almedinabetegurage-blip.github.io/al-medina-bete-gurage/volunteer.html</loc>
-  </url>
-
-  <url>
-    <loc>https://almedinabetegurage-blip.github.io/al-medina-bete-gurage/contact.html</loc>
-  </url>
-
+  <url><loc>https://almedinabetegurage-blip.github.io/al-medina-bete-gurage/</loc></url>
+  <url><loc>https://almedinabetegurage-blip.github.io/al-medina-bete-gurage/about.html</loc></url>
+  <url><loc>https://almedinabetegurage-blip.github.io/al-medina-bete-gurage/membership.html</loc></url>
+  <url><loc>https://almedinabetegurage-blip.github.io/al-medina-bete-gurage/events.html</loc></url>
+  <url><loc>https://almedinabetegurage-blip.github.io/al-medina-bete-gurage/donation.html</loc></url>
+  <url><loc>https://almedinabetegurage-blip.github.io/al-medina-bete-gurage/volunteer.html</loc></url>
+  <url><loc>https://almedinabetegurage-blip.github.io/al-medina-bete-gurage/contact.html</loc></url>
 </urlset>
